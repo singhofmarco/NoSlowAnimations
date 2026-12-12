@@ -1,33 +1,27 @@
-NoSlowAnimations
-================
-Don't get slowed down by the animations on iOS 7, 8 and 9
+# NoSlowAnimations
 
-The official NoSlowAnimation GitHub Repository.
+A jailbreak tweak for iOS 7, 8 and 9 that speeds up the system animations.
 
-After I updated to iOS 7, I noticed a heavy difference. No, it wasn't the design change :P
+I wrote it after updating to iOS 7, when opening and closing apps felt much slower than it had on iOS 6.
 
-The animations for opening or closing an app were super-slow compared to iOS 6.
+> **Archived.** This repository is kept for history. It only runs on jailbroken iOS 7 to 9 devices and is no longer maintained.
 
-So I decided to develop a jailbreak tweak for that. That's where NoSlowAnimations comes in. NoSlowAnimations changes the animation speed to whatever you want.
+## What it does
 
-It's compatible with iOS 7 to 9.
+- Sets SpringBoard's animation speed to a value you choose with a slider in the Settings app.
+- Shortens the screen fade when locking and unlocking.
+- Shortens how long system HUDs, such as the volume indicator, stay on screen, with a minimum so they stay readable.
 
-Hopefully you will have fun with it and it will bring more life into your iOS devices.
+It hooks `SBAnimationFactorySettings` on iOS 9 and `SBFAnimationFactorySettings` on iOS 7 and 8, and picks the right one at launch from the CoreFoundation version.
 
-Donate
-======
-In my opinion, everybody should have faster animations so I decided to make this tweak free and open source.
+## Project layout
 
-If you like it, I would really appreciate it if you make a donation. The money will completely used for equipment and motivation doing more jailbreak stuff, etc.!
+- `Tweak.xm`: the tweak, written in [Logos](https://theos.dev/docs/logos) for [Theos](https://theos.dev)
+- `NoSlowAnimationsSettings/`: the preference bundle for the Settings app
+- `control`: package metadata
 
-You can donate by using this PayPal donation link: [Donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=WPFPPMW6X9LH8)
+The toolchain and SDKs it targets are long out of date, so treat the code as a reference rather than something to build.
 
-Support
-=======
-You can email me here: [Email](mailto:singhofmarco@gmail.com)
+## License
 
-Or follow me on Twitter for news and more: [Twitter](https://twitter.com/marcosinghof)
-
-Stay tuned.
-
-**Marco Singhof**
+[MIT](LICENSE)
